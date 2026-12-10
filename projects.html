@@ -1,100 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Ericson Michel</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects &amp; Hands-On Labs | Ericson Michel</title>
+  <style>
+    :root { color-scheme: dark; --bg:#08111f; --panel:#111e30; --line:#24364d; --text:#e8eef7; --muted:#aebbd0; --accent:#58e0c1; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px 18px; background:var(--bg); color:var(--text); font:16px/1.65 Arial, sans-serif; }
+    main { max-width:1000px; margin:auto; }
+    header { margin-bottom:28px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.14em; font-size:.76rem; font-weight:bold; }
+    h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin:.35rem 0 .8rem; }
+    h2 { margin:34px 0 14px; font-size:1.55rem; }
+    h3 { margin:.2rem 0 .6rem; font-size:1.18rem; }
+    p { color:var(--muted); margin:.45rem 0 .8rem; }
+    .intro,.project { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .tag { color:var(--accent); font-size:.78rem; font-weight:bold; }
+    .project img { display:block; width:100%; height:auto; margin:14px 0 4px; border:1px solid var(--line); border-radius:9px; }
+    .result { color:var(--text); }
+    nav { margin-top:28px; padding-top:18px; border-top:1px solid var(--line); }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    @media (max-width:600px) { body { padding:22px 14px; } .intro,.project { padding:16px; } }
+  </style>
 </head>
 <body>
+<main>
+  <header>
+    <div class="eyebrow">Cybersecurity Portfolio / Practical Work</div>
+    <h1>Projects &amp; Hands-On Experience</h1>
+    <p>These projects document hands-on exercises completed on my own Windows computer. The screenshots provide supporting evidence of the commands, checks, and results I observed.</p>
+  </header>
 
-    <h1>My Cybersecurity Projects</h1>
+  <section class="intro">
+    <h2 style="margin-top:0">How I document my work</h2>
+    <p>For each exercise, I describe the objective, tools, method, observed results, and what I learned. Results are limited to the system and output shown in the evidence; they should not be treated as proof of a wider network condition or a confirmed security incident.</p>
+  </section>
 
-    <p>
-        This page showcases cybersecurity projects and
-        hands-on work I complete throughout my studies.
-    </p>
+  <h2>Hands-On Cybersecurity Labs</h2>
+  <div class="grid">
+    <article class="project">
+      <div class="tag">Network reconnaissance · Nmap</div>
+      <h3>1. Localhost Network Service Discovery</h3>
+      <p><strong class="result">Objective:</strong> Identify TCP ports and services responding on my own computer.</p>
+      <p><strong class="result">Tools:</strong> Nmap 7.991, PowerShell.</p>
+      <p><strong class="result">Method:</strong> Ran <code>nmap -sV 127.0.0.1</code> to scan the local loopback address and perform service/version detection.</p>
+      <p><strong class="result">Observed results:</strong> The host was up. The scan reported 135/tcp (msrpc, Microsoft Windows RPC), 445/tcp (microsoft-ds), 8000/tcp (http-alt, Splunkd), 8089/tcp (service unknown), and 8090/tcp (tcpwrapped). The output identified the operating system as Windows.</p>
+      <p><strong class="result">Learning outcome:</strong> Practiced basic service discovery and learned that a port scan identifies exposed services on the scanned host. An unknown service label does not by itself mean a vulnerability exists.</p>
+      <img src="evidence/01-nmap-localhost-service-scan.webp" alt="Nmap service and version scan of localhost">
+    </article>
 
-    <h2>Current Projects</h2>
+    <article class="project">
+      <div class="tag">Endpoint security · Microsoft Defender</div>
+      <h3>2. Windows Defender Protection Status Check</h3>
+      <p><strong class="result">Objective:</strong> Check whether antivirus and real-time protection were enabled.</p>
+      <p><strong class="result">Tools:</strong> Windows PowerShell 5.1, Microsoft Defender.</p>
+      <p><strong class="result">Method:</strong> Ran <code>Get-MpComputerStatus</code> and selected the antivirus, real-time protection, and signature-update fields.</p>
+      <p><strong class="result">Observed results:</strong> <code>AntivirusEnabled</code> and <code>RealTimeProtectionEnabled</code> both returned <code>True</code>. The displayed signature update time was December 9, 2026 at 10:59:49 AM.</p>
+      <p><strong class="result">Learning outcome:</strong> Practiced using PowerShell to verify endpoint protection settings. This check confirms the displayed status at that time; it is not a complete security audit.</p>
+      <img src="evidence/02-windows-defender-status.webp" alt="PowerShell output showing Windows Defender antivirus and real-time protection enabled">
+    </article>
 
-    <h3>Cybersecurity Portfolio</h3>
-    <p>
-        A personal portfolio website created using HTML and
-        GitHub Pages to document my cybersecurity learning.
-    </p>
+    <article class="project">
+      <div class="tag">Windows administration · PowerShell</div>
+      <h3>3. Windows System Event Log Review</h3>
+      <p><strong class="result">Objective:</strong> Review recent System log entries and focus on warning and error events.</p>
+      <p><strong class="result">Tools:</strong> Windows PowerShell 5.1, <code>Get-WinEvent</code>, <code>Where-Object</code>, <code>Format-Table</code>.</p>
+      <p><strong class="result">Method:</strong> Queried the System log with <code>Get-WinEvent -LogName System -MaxEvents 20</code>, filtered for Warning and Error levels, and displayed the time, event ID, provider, and level.</p>
+      <p><strong class="result">Observed results:</strong> The displayed results included a TCPIP warning with event ID 4227, repeated NHI provider errors with event ID 9006, and a DistributedCOM warning with event ID 10016.</p>
+      <p><strong class="result">Learning outcome:</strong> Learned to filter event logs by severity and identify the provider and event ID for further investigation. A warning or error entry needs context before its cause or impact can be determined.</p>
+      <img src="evidence/03-system-event-log-overview.webp" alt="Filtered Windows System event log showing warning and error events">
+    </article>
 
-    <h3>Vulnerability Analysis &amp; Prioritization</h3>
-    <p>
-        I analyzed vulnerabilities and prioritized them based on
-        exposure, asset criticality, CVSS, and active exploitation.
-    </p>
-    <p>
-        <a href="vulnerability-analysis.md">View Project</a>
-    </p>
+    <article class="project">
+      <div class="tag">Event investigation · Windows logs</div>
+      <h3>4. Network Host Interface Event Investigation</h3>
+      <p><strong class="result">Objective:</strong> Examine details for the Network Host Interface (NHI) events shown in the System log.</p>
+      <p><strong class="result">Tools:</strong> Windows Event Viewer and PowerShell event-log commands.</p>
+      <p><strong class="result">Method:</strong> Reviewed the event details, including provider, event ID, timestamp, severity, and message text.</p>
+      <p><strong class="result">Observed results:</strong> The captured overview showed NHI provider errors with event ID 9006. The event details provide information for follow-up troubleshooting; the screenshot alone does not establish the root cause.</p>
+      <p><strong class="result">Learning outcome:</strong> Practiced moving from a high-level event list to an individual event record and using its metadata to guide investigation.</p>
+      <img src="evidence/04-nhi-event-details.webp" alt="Detailed Windows Network Host Interface event record">
+    </article>
 
-    <h3>More Projects Coming Soon</h3>
-    <p>
-        Future projects will include cybersecurity labs,
-        networking exercises, cloud projects, and security research.
-    </p>
+    <article class="project">
+      <div class="tag">Windows troubleshooting · Application logs</div>
+      <h3>5. Application Event Log Review</h3>
+      <p><strong class="result">Objective:</strong> Review recent application-related events and identify entries that may need additional troubleshooting.</p>
+      <p><strong class="result">Tools:</strong> Windows Event Viewer and PowerShell.</p>
+      <p><strong class="result">Method:</strong> Examined the captured Application log overview and reviewed the displayed event information.</p>
+      <p><strong class="result">Observed results:</strong> The evidence shows recent application log information. The screenshot is used as a record of the review, not as confirmation that every listed event represents a security issue.</p>
+      <p><strong class="result">Learning outcome:</strong> Learned to distinguish application events from System log events and to use timestamps and provider information when investigating problems.</p>
+      <img src="evidence/05-application-event-log-overview.webp" alt="Windows Application event log overview">
+    </article>
 
-    <p>
-        <a href="index.html">Home</a> |
-        <a href="about.html">About</a> |
-        <a href="skills.html">Skills</a> |
-        <a href="projects.html">Projects</a>
-    </p>
-<h2>Hands-On Cybersecurity Labs</h2>
+    <article class="project">
+      <div class="tag">PowerShell · Event filtering</div>
+      <h3>6. Filtered System Event Log Query</h3>
+      <p><strong class="result">Objective:</strong> Practice narrowing a large event log to entries that may need attention.</p>
+      <p><strong class="result">Tools:</strong> Windows PowerShell 5.1, <code>Get-WinEvent</code>, <code>Where-Object</code>, <code>Format-Table</code>.</p>
+      <p><strong class="result">Method:</strong> Used a PowerShell pipeline to retrieve recent System events, filter by Warning and Error severity, and format selected fields for review.</p>
+      <p><strong class="result">Observed results:</strong> The query displayed event timestamps, IDs, provider names, and severity levels, making repeated NHI errors and other warnings easier to spot.</p>
+      <p><strong class="result">Learning outcome:</strong> Improved my ability to use PowerShell pipelines to organize log data and identify records that deserve closer investigation.</p>
+      <img src="evidence/06-system-event-log-query.webp" alt="PowerShell command filtering recent Windows System warning and error events">
+    </article>
+  </div>
 
-<h3>1. Local Network Service Discovery with Nmap</h3>
-<p>
-  Used Nmap to scan localhost (127.0.0.1) and identify active
-  TCP ports and services. The scan identified Windows RPC,
-  SMB, and Splunk-related services. This exercise helped me
-  understand network reconnaissance and service discovery.
-</p>
-<img src="evidence/01-nmap-localhost-service-scan.webp"
-     alt="Nmap localhost scan" width="600">
+  <section class="intro" style="margin-top:18px">
+    <h2 style="margin-top:0">Evidence and responsible practice</h2>
+    <p>All scans and checks documented here were performed on my own computer. The Nmap scan targeted the local loopback address (127.0.0.1). Before publishing evidence, I review screenshots for usernames, private information, network details, and other sensitive data. I do not publish passwords, access tokens, or unredacted credentials.</p>
+  </section>
 
-<h3>2. Windows Defender Security Verification</h3>
-<p>
-  Used PowerShell's Get-MpComputerStatus command to verify
-  that antivirus protection and real-time protection were enabled.
-  Also reviewed the antivirus signature update timestamp.
-</p>
-<img src="evidence/02-windows-defender-status.webp"
-     alt="Windows Defender security status" width="600">
-
-<h3>3. Windows System Event Log Analysis</h3>
-<p>
-  Used PowerShell Get-WinEvent to review Windows system logs,
-  identify warning and error events, and examine event providers.
-  This exercise introduced me to Windows event monitoring and
-  troubleshooting.
-</p>
-<img src="evidence/03-system-event-log-overview.webp"
-     alt="Windows system event log results" width="600">
-
-<h3>4. Windows Event Log Investigation</h3>
-<p>
-  Investigated Network Host Interface (NHI) provider events
-  and reviewed event IDs, timestamps, and error messages.
-  Also examined application logs and .NET Runtime errors.
-</p>
-<img src="evidence/04-nhi-event-details.webp"
-     alt="NHI event details" width="600">
-<img src="evidence/05-application-event-log-overview.webp"
-     alt="Application event log results" width="600">
-<img src="evidence/06-system-event-log-query.webp"
-     alt="Filtered system event log results" width="600">
-
-<h3>5. Python SHA-256 Password Hashing Demonstration</h3>
-<p>
-  Created a Python script using the hashlib library to
-  demonstrate SHA-256 hashing. The project helped me understand
-  cryptographic hashing and how password values can be
-  transformed into fixed-length hash outputs.
-</p>
-<p><strong>Note:</strong> Password examples and hash outputs are
-for educational demonstration only.</p>
+  <nav>
+    <a href="index.html">Home</a> &nbsp;|&nbsp;
+    <a href="about.html">About</a> &nbsp;|&nbsp;
+    <a href="skills.html">Skills</a> &nbsp;|&nbsp;
+    <a href="projects.html">Projects</a> &nbsp;|&nbsp;
+    <a href="resume.html">Resume</a>
+  </nav>
+</main>
 </body>
 </html>
