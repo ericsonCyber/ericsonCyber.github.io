@@ -43,6 +43,58 @@
         <a href="skills.html">Skills</a> |
         <a href="projects.html">Projects</a>
     </p>
+<h2>Hands-On Cybersecurity Labs</h2>
 
+<h3>1. Local Network Service Discovery with Nmap</h3>
+<p>
+  Used Nmap to scan localhost (127.0.0.1) and identify active
+  TCP ports and services. The scan identified Windows RPC,
+  SMB, and Splunk-related services. This exercise helped me
+  understand network reconnaissance and service discovery.
+</p>
+<img src="evidence/01-nmap-localhost-service-scan.webp"
+     alt="Nmap localhost scan" width="600">
+
+<h3>2. Windows Defender Security Verification</h3>
+<p>
+  Used PowerShell's Get-MpComputerStatus command to verify
+  that antivirus protection and real-time protection were enabled.
+  Also reviewed the antivirus signature update timestamp.
+</p>
+<img src="evidence/02-windows-defender-status.webp"
+     alt="Windows Defender security status" width="600">
+
+<h3>3. Windows System Event Log Analysis</h3>
+<p>
+  Used PowerShell Get-WinEvent to review Windows system logs,
+  identify warning and error events, and examine event providers.
+  This exercise introduced me to Windows event monitoring and
+  troubleshooting.
+</p>
+<img src="evidence/03-system-event-log-overview.webp"
+     alt="Windows system event log results" width="600">
+
+<h3>4. Windows Event Log Investigation</h3>
+<p>
+  Investigated Network Host Interface (NHI) provider events
+  and reviewed event IDs, timestamps, and error messages.
+  Also examined application logs and .NET Runtime errors.
+</p>
+<img src="evidence/04-nhi-event-details.webp"
+     alt="NHI event details" width="600">
+<img src="evidence/05-application-event-log-overview.webp"
+     alt="Application event log results" width="600">
+<img src="evidence/06-system-event-log-query.webp"
+     alt="Filtered system event log results" width="600">
+
+<h3>5. Python SHA-256 Password Hashing Demonstration</h3>
+<p>
+  Created a Python script using the hashlib library to
+  demonstrate SHA-256 hashing. The project helped me understand
+  cryptographic hashing and how password values can be
+  transformed into fixed-length hash outputs.
+</p>
+<p><strong>Note:</strong> Password examples and hash outputs are
+for educational demonstration only.</p>
 </body>
 </html>
